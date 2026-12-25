@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Чтение — Переплёт</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/reader.css">
+  <script defer src="/vendor/jszip.min.js"></script>
+  <script defer src="/vendor/epub.min.js"></script>
+  <script defer src="/reader.js"></script>
+</head>
+<body class="reader">
+  <header class="reader-header">
+    <a id="back" href="/library">‹ К книге</a>
+    <strong id="readerTitle"></strong>
+    <button id="full" class="continue-button" type="button">На весь экран</button>
+    <button id="edit" class="continue-button" type="button" disabled>Редактировать</button>
+    <button id="save" class="primary-button hidden" type="button">Сохранить правки</button>
+  </header>
+  <main class="reader-layout">
+    <section class="reader-sheet">
+      <div id="pages"></div>
+      <textarea id="editor" class="hidden" aria-label="Текст главы"></textarea>
+      <div class="reader-pagination">
+        <button id="prev" type="button" disabled>‹ Предыдущая</button>
+        <span id="readerStatus" role="status">Загружаем книгу…</span>
+        <button id="next" type="button" disabled>Следующая ›</button>
+      </div>
+    </section>
+    <aside class="frame-panel">
+      <section id="settings">
+        <h2>Настройки чтения</h2>
+        <label class="reader-field">Размер текста <output id="sizeValue"></output><input id="size" type="range" min="14" max="36" value="21"></label>
+        <label class="reader-field">Тёплый оттенок <output id="warmValue"></output><input id="warm" type="range" min="0" max="100" value="0"></label>
+        <select id="chapters" aria-label="Оглавление" hidden></select>
+        <form id="pageJump" class="reader-page-jump">
+          <label for="pageNumber">Перейти к странице</label>
+          <div><input id="pageNumber" type="number" min="1" step="1" required disabled><button id="goPage" class="primary-button" type="submit" disabled>Перейти</button></div>
+          <small id="pageCount"></small>
+        </form>
+        <a id="download" download>Скачать файл</a>
+      </section>
+      <section id="formatting" class="hidden">
+        <h2>Форматирование</h2>
+        <label class="field">Шрифт<select id="font"><option>PT Serif</option><option>Georgia</option><option>Arial</option></select></label>
+        <label class="field">Цвет текста<input id="ink" type="color" value="#302921"></label>
+        <label class="field">Размер текста<select id="editSize"></select></label>
+        <label class="reader-check"><input id="allText" type="checkbox" checked> Применить ко всему тексту</label>
+        <button id="cancel" class="continue-button" type="button">Отмена</button>
+      </section>
+    </aside>
+  </main>
+  <button id="exitFull" type="button" class="continue-button">Выйти из полноэкранного режима</button>
+</body>
+</html>

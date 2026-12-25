@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ebe3da">
+  <meta name="description" content="Переплёт — ваша личная библиотека книг.">
+  <title>Переплёт — моя библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="wordmark" href="/">Переплёт</a>
+      <div class="topbar-section">Библиотека</div>
+      <div class="topbar-actions" id="topbarActions"></div>
+      <button class="mobile-profile" id="mobileProfile" aria-label="Профиль">А</button>
+    </header>
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-heading">Библиотека</div>
+        <nav class="library-nav" aria-label="Моя библиотека">
+          <button class="library-link active" data-status=""><span>Все книги</span><span class="link-count" id="allCount">5</span></button>
+          <button class="library-link" data-status="planned"><span>Запланировано</span><span class="link-count" id="plannedCount">2</span></button>
+          <button class="library-link" data-status="reading"><span>Читаю</span><span class="link-count" id="readingCount">1</span></button>
+          <button class="library-link" data-status="finished"><span>Прочитано</span><span class="link-count" id="finishedCount">2</span></button>
+        </nav>
+      </div>
+      <div class="profile-area" id="profileArea"></div>
+    </aside>
+    <main class="library-main">
+      <div class="library-heading">
+        <div><h1>Моя библиотека</h1><p id="bookTotal">5 книг</p></div>
+        <button class="add-book-button" id="addBookButton"><span>＋</span> Добавить книгу</button>
+      </div>
+      <section class="continue-card" id="continueCard">
+        <div class="continue-cover" id="continueCover"><span>Дом<br>у<br>маяка</span></div>
+        <div class="continue-copy"><span class="eyebrow">Продолжить чтение</span><h2 id="continueTitle">Дом у маяка</h2><div class="progress-line"><span class="progress-track"><i id="progressFill"></i></span><span id="progressLabel">30%</span></div></div>
+        <button class="continue-button" id="continueButton">Продолжить</button>
+      </section>
+      <section class="book-grid" id="bookGrid" aria-live="polite"></section>
+      <section class="empty-state hidden" id="emptyState"><span>Здесь пока тихо.</span><button id="emptyAdd">＋ Добавить первую книгу</button></section>
+      <section id="bookProfile" class="hidden">
+        <a class="profile-back" href="/library">← К библиотеке</a>
+        <div class="profile-book-panel">
+          <div class="book-cover" id="profileBookCover"><span id="profileCoverAuthor" class="cover-author"></span><strong id="profileCoverTitle" class="cover-title"></strong></div>
+          <div class="profile-book-details">
+            <div class="book-profile-meta"><span id="profileBookStatus" class="status-pill"></span><span id="profileBookPercent"></span></div>
+            <h1 id="profileBookTitle"></h1>
+            <p id="profileBookAuthor"></p>
+            <p id="profileBookDescription"></p>
+            <div class="profile-book-actions"><a class="primary-button hidden" id="profileRead">Читать</a><button type="button" class="continue-button" id="profileStatus">Сменить статус</button><button type="button" class="continue-button hidden" id="profileEdit">Изменить книгу</button><button type="button" class="continue-button hidden" id="profileDelete">Удалить книгу</button></div>
+            <p id="profileBookProgress" class="modal-subtitle"></p>
+            <progress id="profileProgressBar" max="100"></progress>
+          </div>
+        </div>
+        <form class="profile-notes" id="profileNotes"><h2>Личные заметки</h2><label class="field">Ваши мысли о книге<textarea rows="4" maxlength="4000" name="note"></textarea></label><button class="continue-button" type="submit">Сохранить заметку</button></form>
+      </section>
+      <section id="accountScreen" class="hidden">
+        <h1 class="screen-title">Мой профиль</h1>
+        <div class="account-grid">
+          <section class="frame-panel">
+            <h2>Аккаунт</h2>
+            <div class="account-identity"><span class="profile-avatar" id="accountAvatar"></span><strong id="accountName"></strong></div>
+            <dl class="account-data"><div><dt>Почта</dt><dd id="accountContact"></dd></div><div><dt>Дата регистрации</dt><dd id="accountSince"></dd></div></dl>
+            <button type="button" class="primary-button" id="accountEdit">Редактировать профиль</button>
+            <form id="accountForm" class="form-stack hidden">
+              <label class="field">Аватар<input name="avatar" type="file" accept=".jpg,.jpeg,.png,image/jpeg,image/png" aria-describedby="accountAvatarHint"></label>
+              <small id="accountAvatarHint">JPG или PNG, до 2 МБ.</small>
+              <label class="field">Имя<input name="name" autocomplete="name" required minlength="2" maxlength="48"></label>
+              <label class="field">Почта<input name="email" type="email" autocomplete="email" required maxlength="160"></label>
+              <label class="field">Текущий пароль<input name="currentPassword" type="password" autocomplete="current-password" maxlength="200" aria-describedby="accountPasswordHint"></label>
+              <small id="accountPasswordHint">Нужен при смене почты или пароля.</small>
+              <label class="field">Новый пароль<input name="newPassword" type="password" autocomplete="new-password" minlength="8" maxlength="200"></label>
+              <label class="field">Повторите новый пароль<input name="confirmPassword" type="password" autocomplete="new-password" maxlength="200"></label>
+              <p class="form-error" id="accountError" role="status"></p>
+              <div class="profile-book-actions"><button class="primary-button" type="submit">Сохранить</button><button class="continue-button" id="accountCancel" type="button">Отмена</button></div>
+            </form>
+          </section>
+          <section class="frame-panel"><h2>Статистика чтения</h2><dl id="accountStats"></dl></section>
+        </div>
+      </section>
+      <section id="addScreen" class="hidden">
+        <h1 class="screen-title">Добавить книгу</h1>
+        <form class="frame-panel add-layout" id="addForm">
+          <label class="cover-upload">Обложка <small>JPG или PNG</small><span>Выбрать обложку</span><input type="file" name="cover" accept=".jpg,.jpeg,.png"></label>
+          <div class="add-fields">
+            <label class="field">Название<input name="title" maxlength="120" required></label>
+            <label class="field">Автор<input name="author" maxlength="100" required></label>
+            <label class="field add-description">Описание<textarea name="description" rows="4" minlength="10" maxlength="1200" required></textarea></label>
+            <label class="field">Статус<select name="status"><option value="planned">Запланировано к чтению</option><option value="reading">Читаю</option><option value="finished">Прочитано</option></select></label>
+            <label class="field">Файл книги<input name="file" type="file" accept=".epub,.txt"><small>EPUB или TXT</small></label>
+          </div>
+          <div class="add-footer"><p id="addError" class="form-error" role="status"></p><a class="continue-button" href="/library">Отмена</a><button type="submit" class="primary-button">Добавить книгу</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Закрыть">×</button>
+      <div class="modal-kicker">ПЕРЕПЛЁТ · ЛИЧНАЯ БИБЛИОТЕКА</div><h2 id="modalTitle">Вход</h2><p class="modal-subtitle" id="modalSubtitle">Вернитесь к своим книгам.</p>
+      <form id="authForm" class="form-stack"><label class="field hidden" id="nameField">Как к вам обращаться<input name="name" minlength="2" maxlength="48" placeholder="Ваше имя"></label><label class="field">Электронная почта<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label><label class="field">Пароль<input name="password" type="password" required minlength="8" autocomplete="current-password" placeholder="Не меньше 8 символов"></label><p class="form-error" id="authError"></p><button class="primary-button" type="submit" id="authSubmit">Войти</button></form>
+      <p class="modal-switch" id="authSwitch">Нет аккаунта? <button type="button" id="switchAuth">Зарегистрироваться</button></p>
+    </section>
+  </div>
+  <div class="modal-backdrop hidden" id="bookBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle"><button class="modal-close" id="bookModalClose" aria-label="Закрыть">×</button><div class="modal-kicker">ДОБАВИТЬ В БИБЛИОТЕКУ</div><h2 id="bookModalTitle">Новая книга</h2><p class="modal-subtitle">Пусть хорошая история найдёт своё место.</p>
+      <form id="bookForm" class="form-stack"><label class="field">Название<input name="title" required maxlength="120" placeholder="Название книги"></label><div class="form-row"><label class="field">Автор<input name="author" required maxlength="100" placeholder="Имя автора"></label><label class="field year-field">Год<input name="year" type="number" min="1" max="2026" required value="2024"></label></div><div class="form-row"><label class="field">Жанр<input name="genre" required maxlength="60" placeholder="Например, роман"></label><label class="field color-field">Цвет обложки<input name="color" type="color" value="#6c514c"></label></div><label class="field">Описание<textarea name="description" required minlength="10" maxlength="1200" rows="3" placeholder="Пара слов о книге"></textarea></label><p class="form-error" id="bookError"></p><button class="primary-button" type="submit">Добавить книгу</button></form>
+    </section>
+  </div>
+  <dialog class="modal" id="statusDialog" aria-labelledby="statusTitle">
+    <h2 id="statusTitle">Статус книги</h2>
+    <form id="statusForm" class="form-stack">
+      <label class="field">Выберите статус<select name="status"><option value="planned">Запланировано</option><option value="reading">Читаю</option><option value="finished">Прочитано</option></select></label>
+      <div class="profile-book-actions"><button type="submit" class="primary-button">Сохранить</button><button id="statusCancel" type="button" class="continue-button">Отмена</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

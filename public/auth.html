@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#ebe3da">
+  <title>Войти — Переплёт</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/site.css">
+</head>
+<body class="site-body auth-body">
+  <header class="site-header"><a class="site-wordmark" href="/">Переплёт</a><div class="site-actions"><a class="site-login" href="/login" id="headerLogin">Войти</a><a class="site-register" href="/register" id="headerRegister">Регистрация</a></div></header>
+  <main class="auth-main">
+    <section class="auth-story"><div class="site-eyebrow"><span></span> ПЕРЕПЛЁТ · ЛИЧНАЯ БИБЛИОТЕКА</div><h1 id="authHeadline">С возвращением<br>к своим <em>историям.</em></h1><p id="authStoryText">Ваша полка уже ждёт. Войдите, чтобы продолжить чтение.</p><div class="auth-book-art"><div class="auth-book auth-book-a"><span>Дом<br>у маяка</span></div><div class="auth-book auth-book-b"><span>Атлас<br>сумерек</span></div><div class="auth-book auth-book-c"><span>Северный<br>сад</span></div></div><a class="back-home" href="/">← На главную</a></section>
+    <section class="auth-panel"><div class="auth-tabs"><a href="/login" id="loginTab">Вход</a><a href="/register" id="registerTab">Регистрация</a></div><div class="auth-form-heading"><h2 id="formTitle">Войти</h2><p id="formSubtitle">Продолжите с того места, где остановились.</p></div><form class="site-form" id="siteAuthForm"><label class="site-field hidden" id="authNameField">Ваше имя<input name="name" minlength="2" maxlength="48" placeholder="Как к вам обращаться"></label><label class="site-field">Электронная почта<input type="email" name="email" required autocomplete="email" placeholder="name@example.com"></label><label class="site-field">Пароль<input type="password" name="password" required minlength="8" autocomplete="current-password" placeholder="Не меньше 8 символов"></label><p class="site-error" id="siteAuthError"></p><button class="site-submit" type="submit" id="siteAuthSubmit">Войти <span>↗</span></button></form><p class="auth-switch-copy" id="authSwitchCopy">Впервые здесь? <a href="/register">Создать аккаунт</a></p><div class="auth-bottom-note"><span>✳</span> Книги сохраняются в вашей личной библиотеке.</div></section>
+  </main>
+  <script src="/site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "pereplet-library",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Личная библиотека с читалкой EPUB и TXT, заметками и прогрессом чтения",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=22.13" }
+}
