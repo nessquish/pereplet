@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "private": true,
   "description": "Личная библиотека с читалкой EPUB и TXT, заметками и прогрессом чтения",
-  "scripts": { "start": "node server.js" },
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node server.js --demo"
+  },
   "engines": { "node": ">=22.13" }
 }

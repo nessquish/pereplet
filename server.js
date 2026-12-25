@@ -6,7 +6,8 @@ const { DatabaseSync } = require('node:sqlite');
 
 const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 3000);
-const dataDir = path.join(ROOT, 'data');
+const demoMode = process.argv.includes('--demo');
+const dataDir = demoMode ? path.join(ROOT, 'data', 'demo') : path.join(ROOT, 'data');
 fs.mkdirSync(dataDir, { recursive: true });
 const db = new DatabaseSync(path.join(dataDir, 'polka.sqlite'));
 db.exec(`PRAGMA journal_mode = WAL;
@@ -113,6 +114,26 @@ const hash = value => crypto.createHash('sha256').update(value).digest('hex');
 function makePasswordHash(password) {
   const salt=crypto.randomBytes(16).toString('hex');
   return salt+':'+crypto.scryptSync(password,salt,64).toString('hex');
+}
+function seedDemoAccount() {
+  const email = 'reader@test.local';
+  db.exec('BEGIN IMMEDIATE');
+  try {
+    if (!db.prepare('SELECT id FROM users WHERE email=?').get(email)) {
+      const {lastInsertRowid: userId} = db.prepare('INSERT INTO users(name,email,password_hash) VALUES(?,?,?)')
+        .run('Тестовый читатель', email, makePasswordHash('PerepletTest2026!'));
+      const findBook = db.prepare('SELECT id FROM books WHERE title=? AND owner_id IS NULL ORDER BY id LIMIT 1');
+      const addReading = db.prepare('INSERT INTO reading_list(user_id,book_id,status,progress,last_opened_at) VALUES(?,?,?,?,?)');
+      for (const [title,,,,,,status,progress] of sampleBooks) {
+        const book = findBook.get(title);
+        if (book) addReading.run(userId, book.id, status, progress, status === 'reading' ? Date.now() : null);
+      }
+    }
+    db.exec('COMMIT');
+  } catch (error) {
+    db.exec('ROLLBACK');
+    throw error;
+  }
 }
 function matchesPassword(password,storedHash) {
   if(typeof password!=='string'||password.length>200)return false;
@@ -315,4 +336,9 @@ const server = http.createServer(async (req, res) => {
 });
 
 setInterval(()=>db.prepare('DELETE FROM sessions WHERE expires_at < ?').run(Date.now()), 6*60*60*1000).unref();
-server.listen(PORT,()=>console.log(`Переплёт открыт: http://localhost:${PORT}`));
+if (demoMode) {
+  seedDemoAccount();
+  server.listen(PORT,'127.0.0.1',()=>console.log(`Демо «Переплёта»: http://127.0.0.1:${PORT}/login`));
+} else {
+  server.listen(PORT,()=>console.log(`Переплёт открыт: http://localhost:${PORT}`));
+}
