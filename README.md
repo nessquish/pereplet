@@ -16,8 +16,8 @@
 Нужен PHP 8.2 или новее с расширением `pdo_sqlite`. Composer и Node.js для запуска не нужны.
 
 ```bash
-git clone https://github.com/nessquish/pereplet-php.git
-cd pereplet-php
+git clone https://github.com/nessquish/pereplet.git
+cd pereplet
 php -S 127.0.0.1:3000 -t public router.php
 ```
 
